@@ -1239,7 +1239,12 @@ function welcomeView(){
      <li><b>Accounts</b> — list every bank, retirement, investment, property and debt once.</li>
      <li><b>Check-in</b> — on any date, type today's balances. Last values are filled in for you.</li>
      <li><b>Overview</b> — see net worth, year-over-year change and tips on what needs attention.</li>
-     <li><b>Backup</b> — export a file now and then (Settings → Backup).</li></ol></div></div>`;
+     <li><b>Backup</b> — export a password-locked file now and then (⚙️ Settings → Backup).</li>
+     <li><b>Family sync</b> <span class="muted">(optional)</span> — keep two phones in step on Wi-Fi or cellular (⚙️ Settings → Family sync).</li>
+     <li><b>App lock</b> <span class="muted">(optional)</span> — PIN or Face ID when the app opens (⚙️ Settings → App lock).</li></ol></div>
+   ${standalone()?"":`<div class="card" style="margin-top:14px"><h2>📱 Put it on your Home Screen</h2>
+    <p class="ink2 small" style="margin:6px 0 0">${isIOS()?"In Safari, tap <b>Share</b> → <b>Add to Home Screen</b>. Then always open <b>Orchard</b> from the Home Screen — it keeps its own copy of your data, separate from Safari, so load or join your data there.":"On iPhone or iPad: open this page in Safari → <b>Share</b> → <b>Add to Home Screen</b>. On a computer, you can also bookmark this page."} It works offline once installed.</p></div>`}
+   <p class="small muted" style="text-align:center;margin:16px 0 0">🔐 Your numbers stay on this device. Nothing is sent anywhere unless you turn on family sync — and then it's encrypted on this device with your passphrase first.</p></div>`;
 }
 function bindWelcome(){
   $$(".opt").forEach(b=>b.onclick=()=>{
