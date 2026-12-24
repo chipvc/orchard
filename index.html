@@ -514,7 +514,7 @@ const SYNC_TXT = {
 function renderSyncBadge(){
   const el=$("#hh"); if(!el) return;
   const t = CLOUD ? (SYNC_TXT[syncState]||[""])[0] + (syncState==="saved"&&syncAt?" "+syncAt.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"") : "";
-  el.textContent = (S?S.settings.household:"Net Worth") + (t?" · "+t:"");
+  el.textContent = (S?S.settings.household:"Private · offline") + (t?" · "+t:"");
 }
 /* ---------------- helpers ---------------- */
 const $ = (q,r=document)=>r.querySelector(q);
@@ -988,7 +988,7 @@ function renderNav(){
   $$(".hbtns > *").forEach(b=>b.style.display=S&&!LOCKED?"":"none");
   $("#setBtn").setAttribute("aria-pressed", view==="settings");
   $("#ciBtn").setAttribute("aria-pressed", view==="checkin");
-  $("#hh").textContent = S ? S.settings.household : "Private · offline · free"; renderSyncBadge();
+  $("#hh").textContent = S ? S.settings.household : "Private · offline"; renderSyncBadge();
 }
 function subNav(){
   const g=groupOf(view); if(!g || g.views.length<2) return "";
