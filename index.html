@@ -232,6 +232,30 @@ svg .lbl2{fill:var(--ink2);font-size:12px}
 .welcome .opt{cursor:pointer;text-align:left;border:1px solid var(--border);background:var(--card);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
 .welcome .opt:hover{outline:2px solid var(--accent)}
 .welcome .opt .e{font-size:30px}
+.wl{max-width:620px;margin:20px auto 40px;padding:0 2px}
+.wl-install{display:flex;gap:10px;align-items:flex-start;background:var(--wash);border:1px solid var(--border);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.4;margin-bottom:16px}
+.wl-hero{text-align:center;margin:8px 0 22px}
+.wl-logo{width:76px;height:76px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.wl-hero h1{font-size:28px;margin:14px 0 6px;letter-spacing:-.3px}
+.wl-tag{font-size:17px;color:var(--ink2);margin:0 auto;max-width:440px;line-height:1.4}
+.wl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.wl-chips span{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--wash);color:var(--ink2);white-space:nowrap}
+.wl .opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;font:inherit;color:var(--ink)}
+.wl .opt .e{font-size:26px;flex:none;width:34px;text-align:center}
+.wl .opt b{display:block;font-size:16px} .wl .opt small{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px;line-height:1.35}
+.wl .wl-main{background:var(--accent);color:var(--accent-ink);border-color:transparent;padding:18px}
+.wl .wl-main b{font-size:18px} .wl .wl-main small{color:inherit;opacity:.88}
+.wl-go{margin-left:auto;font-size:30px;line-height:1;opacity:.9}
+.wl-alt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.wl-alt .opt{flex-direction:column;align-items:flex-start;gap:6px}
+@media (max-width:640px){ .wl-alt{grid-template-columns:1fr} .wl-alt .opt{flex-direction:row;align-items:center;gap:14px} }
+.wl-how{margin-top:26px} .wl-how h2{font-size:13px;color:var(--ink2);text-transform:uppercase;letter-spacing:.7px;margin:0 0 12px}
+.wl-how ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.wl-how li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:start}
+.wl-how li i{grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--wash);display:grid;place-items:center;font-weight:700;font-size:14px;font-style:normal}
+.wl-how li small{color:var(--ink2);font-size:14px;line-height:1.35}
+.wl-foot{text-align:center;font-size:13px;color:var(--ink2);margin-top:28px;line-height:1.6}
+.wl-foot a{color:var(--accent)}
 .empty{padding:28px;text-align:center;color:var(--ink2)}
 .privacy .money{filter:blur(7px)}
 @media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -1072,7 +1096,7 @@ $("#privBtn").onclick=()=>{ if(!S) return; S.settings.hide=!S.settings.hide; sav
 const isIOS = ()=>/iPhone|iPad/.test(navigator.userAgent||"") || (/Macintosh/.test(navigator.userAgent||"") && navigator.maxTouchPoints>1);
 const standalone = ()=>{ try{ return matchMedia("(display-mode: standalone)").matches || navigator.standalone===true; }catch(e){ return false; } };
 const guessDevice = ()=>{ const u=navigator.userAgent||""; return /iPhone/.test(u)?"iPhone": isIOS()?"iPad": /Macintosh/.test(u)?"Mac":"This device"; };
-const webUrl = ()=>/^https?:$/.test(location.protocol) ? location.origin+location.pathname : (CLOUD&&CLOUD.appUrl)||"";
+const webUrl = ()=>{ try{ if(/^https?:$/.test(location.protocol)) return location.origin+location.pathname; }catch(e){} return (CLOUD&&CLOUD.appUrl)||""; };
 function joinLink(){ const code=b64u(JSON.stringify({t:CLOUD.token, g:CLOUD.gist})), base=webUrl(); return base? base+"#join="+code : "nwt-join:"+code; }
 const syncErr = e => e.code==="badpass" ? "That passphrase doesn't open the family file. Check capitals and spaces."
   : e.code==="badtoken" ? "GitHub rejected the sync key. Check you copied all of it and that “gist” was ticked."
@@ -1135,14 +1159,14 @@ async function doJoin(bg){
 function syncCard(){
   if(!CLOUD) return `<div class="card"><h2>☁️ Family sync</h2>
     <p class="note">Keep your phones in step — on Wi-Fi or cellular, no computer needed. Data is locked with a family passphrase <b>before</b> it leaves this device and kept in a private file in your own GitHub account. GitHub can't read it.</p>
-    ${hasCrypto()?`<div class="row"><button class="btn primary" id="cloudNew">☁️ Set up family sync</button><button class="btn" id="cloudJoin">👪 Join family data</button></div>`
+    ${hasCrypto()?`<div class="row"><button class="btn primary" id="cloudNew">☁️ Set up family sync</button><button class="btn" id="cloudJoin">👪 Join your family</button></div>`
       :`<p class="small ink2">Open the app from its web address (https://…) to use family sync.</p>`}</div>`;
   return `<div class="card"><h2>☁️ Family sync <span class="tg">${esc(CLOUD.device||"")}</span></h2>
     <p class="note">${esc((SYNC_TXT[syncState]||["",""])[1])}${syncAt?` Last synced ${esc(syncAt.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}))}.`:""}</p>
     <div class="row"><button class="btn primary" id="cloudNow">🔄 Sync now</button><button class="btn" id="cloudPull">⬇️ Reload the family copy</button></div>
     <h2 style="margin-top:14px;font-size:15px">👪 Add another phone</h2>
     <ol class="small ink2" style="margin:4px 0 8px;padding-left:18px"><li>Send this setup link (Messages or AirDrop).</li>
-      <li>On that phone: open the link in Safari → Share → <b>Add to Home Screen</b>. Open the app from the Home Screen → <b>👪 Join family data</b> → paste the link.</li>
+      <li>On that phone: open the link in Safari → Share → <b>Add to Home Screen</b>. Open the app from the Home Screen → <b>👪 Join your family</b> → paste the link.</li>
       <li>Tell them the passphrase <b>in person or by phone</b> — it isn't in the link.</li></ol>
     <input type="text" id="joinLink" readonly value="${esc(joinLink())}" style="font-size:12px">
     <div class="row" style="margin-top:8px"><button class="btn" id="shareB">📤 Share link</button><button class="btn" id="copyB">📋 Copy</button></div>
@@ -1155,7 +1179,7 @@ function bindSyncCard(){
   if(!CLOUD) return;
   const link=()=>$("#joinLink").value;
   $("#copyB").onclick=async()=>{ try{ await navigator.clipboard.writeText(link()); toast("📋 Setup link copied"); }catch(e){ $("#joinLink").select(); toast("Select the link and copy it"); } };
-  $("#shareB").onclick=async()=>{ if(navigator.share){ try{ await navigator.share({title:"Orchard", text:"Our Orchard app — open in Safari, Add to Home Screen, then Join family data and paste this link.", url:link()}); }catch(e){} } else $("#copyB").click(); };
+  $("#shareB").onclick=async()=>{ if(navigator.share){ try{ await navigator.share({title:"Orchard", text:"Our Orchard app — open in Safari, Add to Home Screen, then Join your family and paste this link.", url:link()}); }catch(e){} } else $("#copyB").click(); };
   $("#cloudNow").onclick=async()=>{ syncState="checking"; renderSyncBadge(); const ch=await cloudSync(); if(ch) draft=null; render(); toast(syncState==="saved"?(ch?"⬇️ Loaded newer family data":"☁️ Up to date"):(SYNC_TXT[syncState]||["⚠️"])[0]); };
   $("#cloudPull").onclick=()=>confirmBox("Reload the family copy?","This device will show the family copy. Changes here that haven't synced yet are dropped.","⬇️ Reload",async()=>{ const ok=await cloudSync("pull"); draft=null; render(); toast(ok?"⬇️ Family copy loaded":(SYNC_TXT[syncState]||["⚠️"])[0]); });
   $("#cloudDev").onclick=()=>{ const n=prompt("Name this device (shown when it saves changes):", CLOUD.device||guessDevice()); if(n&&n.trim()){ CLOUD.device=n.trim(); saveCloud(); render(); } };
@@ -1281,28 +1305,28 @@ addEventListener("pagehide", ()=>{ if(LOCKC){ document.body.classList.add("cloak
 addEventListener("pageshow", ()=>{ document.body.classList.remove("cloak"); });
 setInterval(()=>{ if(LOCKC && !LOCKED && S && (LOCKC.after??5)>0 && Date.now()-lastActive > LOCKC.after*60000) lockNow(); }, 20000);
 /* ---------------- welcome ---------------- */
+const APP_HOME = "https://chipvc.github.io/orchard/";
+const appLink = ()=> (webUrl()||APP_HOME).replace(/index\.html$/, "");
+const guideUrl = ()=> appLink()+"guide.html";
 function welcomeView(){
-  return `<div class="welcome">
-   <h1>🌳 Welcome to Orchard</h1>
-   <p class="sub">Your family's net-worth tracker. See what you own, what you owe, and how it changes over time. Update it monthly, quarterly or once a year — whatever suits you.
-   Everything is saved <b>on this device</b> and works offline. Optional encrypted family sync keeps two phones in step.</p>
-   <div class="grid g2">
-    <button class="opt" data-w="fresh"><div class="e">🚀</div><h2>Start fresh</h2><p class="ink2 small">Add your accounts, then do your first check-in. Takes about 10 minutes.</p></button>
-    <button class="opt" data-w="import"><div class="e">📂</div><h2>Open a backup or spreadsheet</h2><p class="ink2 small">Load a <code>.json</code> backup from this app, or a <code>.csv</code> saved from Excel (one row per account, one column per date).</p></button>
-    <button class="opt" data-w="join"><div class="e">👪</div><h2>Join family data</h2><p class="ink2 small">Already using it on another phone? Paste the setup link from ⚙️ Settings → Family sync there.</p></button>
-    <button class="opt" data-w="demo"><div class="e">🧪</div><h2>Try with demo data</h2><p class="ink2 small">Explore with a sample household. You can erase it later in Settings.</p></button>
-   </div>
-   <div class="card" style="margin-top:18px"><h2>💡 How it works</h2>
-    <ol class="ink2" style="margin:8px 0 0;padding-left:20px">
-     <li><b>Accounts</b> — list every bank, retirement, investment, property and debt once.</li>
-     <li><b>Check-in</b> — on any date, type today's balances. Last values are filled in for you.</li>
-     <li><b>Overview</b> — see net worth, year-over-year change and tips on what needs attention.</li>
-     <li><b>Backup</b> — export a password-locked file now and then (⚙️ Settings → Backup).</li>
-     <li><b>Family sync</b> <span class="muted">(optional)</span> — keep two phones in step on Wi-Fi or cellular (⚙️ Settings → Family sync).</li>
-     <li><b>App lock</b> <span class="muted">(optional)</span> — PIN or Face ID when the app opens (⚙️ Settings → App lock).</li></ol></div>
-   ${standalone()?"":`<div class="card" style="margin-top:14px"><h2>📱 Put it on your Home Screen</h2>
-    <p class="ink2 small" style="margin:6px 0 0">${isIOS()?"In Safari, tap <b>Share</b> → <b>Add to Home Screen</b>. Then always open <b>Orchard</b> from the Home Screen — it keeps its own copy of your data, separate from Safari, so load or join your data there.":"On iPhone or iPad: open this page in Safari → <b>Share</b> → <b>Add to Home Screen</b>. On a computer, you can also bookmark this page."} It works offline once installed.</p></div>`}
-   <p class="small muted" style="text-align:center;margin:16px 0 0">🔐 Your numbers stay on this device. Nothing is sent anywhere unless you turn on family sync — and then it's encrypted on this device with your passphrase first.</p></div>`;
+  return `<div class="welcome wl">
+   ${isIOS()&&!standalone()?`<div class="wl-install"><span>📱</span><span><b>Add Orchard to your Home Screen:</b> tap <b>Share</b>, then <b>Add to Home Screen</b> — and open it from there.</span></div>`:""}
+   <div class="wl-hero"><img class="wl-logo" src="${appIcon()}" alt="">
+     <h1>Welcome to Orchard</h1>
+     <p class="wl-tag">See everything you own and owe in one place — and watch it grow.</p>
+     <div class="wl-chips"><span>🔒 Stays on your device</span><span>📴 Works offline</span><span>🆓 Free · no sign-up</span></div></div>
+   <button class="opt wl-main" data-w="fresh"><span class="e">🌱</span><span><b>Get started</b><small>Add your accounts, then your first check-in · about 10 min</small></span><span class="wl-go" aria-hidden="true">›</span></button>
+   <div class="wl-alt">
+     <button class="opt" data-w="demo"><span class="e">🧪</span><span><b>Look around first</b><small>Try it with a sample family</small></span></button>
+     <button class="opt" data-w="import"><span class="e">📂</span><span><b>Open a file</b><small>An Orchard backup or a spreadsheet</small></span></button>
+     <button class="opt" data-w="join"><span class="e">👪</span><span><b>Join your family</b><small>Use a setup link from your partner's Orchard</small></span></button></div>
+   <div class="wl-how"><h2>How it works</h2><ol>
+     <li><i>1</i><b>Add your accounts</b><small>Bank, retirement, home, loans and cards — just once.</small></li>
+     <li><i>2</i><b>Check in</b><small>Every month or quarter, type today's balances. About 2 minutes.</small></li>
+     <li><i>3</i><b>Watch it grow</b><small>Your net worth, change since last year, and tips on what needs attention.</small></li></ol></div>
+   <p class="wl-foot">🔐 Your numbers never leave this device unless you turn on family sync — and then they're encrypted first.<br>
+     Orchard is a tracking tool, not financial advice. · <a href="${esc(guideUrl())}" target="_blank" rel="noopener">Getting-started guide</a></p>
+  </div>`;
 }
 function bindWelcome(){
   $$(".opt").forEach(b=>b.onclick=()=>{
@@ -2418,6 +2442,9 @@ function settingsView(app){
      <p class="note" style="margin-top:6px">Many families leave 529s out because the money is set aside for the children.</p></div>
    ${syncCard()}
    ${lockCard()}
+   <div class="card"><h2>📤 Share Orchard</h2><p class="note">Send friends the app link. It never includes your data or your family-sync key — they start with an empty app on their own device.</p>
+     <div class="row"><button class="btn primary" id="shareApp">📤 Share the app</button><button class="btn" id="copyApp">📋 Copy link</button><a class="btn" href="${esc(guideUrl())}" target="_blank" rel="noopener">📖 Guide</a></div>
+     <p class="small muted" style="margin:8px 0 0">Orchard is a tracking tool, not financial advice.</p></div>
    <div class="card"><h2>💾 Backup & export</h2><p class="note">${CLOUD?"Your data is on this device and, encrypted, in family sync.":"Your data is saved on this device only."} ${S.lastBackup?`Last backup: <b>${esc(new Date(S.lastBackup).toLocaleDateString())}</b>.`:"<b>No backup yet.</b>"} Keep the file somewhere safe (e.g. iCloud Drive).</p>
      <div class="row"><button class="btn primary" id="expB">💾 Export backup</button><button class="btn" id="impB">📂 Open backup</button><button class="btn" id="csvB">⬇️ CSV for Excel</button></div></div>
    <div class="card"><h2>📊 Import a spreadsheet</h2><p class="note">Bring in history from Excel or Numbers: save it as <b>CSV</b> with one row per account and one column per date. Columns: <code>Type, Category, Account, Owner</code>, then dates like <code>2025-12-31</code>.</p>
@@ -2433,7 +2460,10 @@ function settingsView(app){
   $("#csvI").onclick=()=>$("#fileIn").click();
   $$("[data-s]").forEach(el=>el.onchange=()=>{ const k=el.dataset.s; S.settings[k]= el.type==="checkbox"?el.checked : el.type==="number"? (el.value===""?0:+el.value) : el.value; save(); applyTheme(); renderNav(); toast("✅ Saved",null,null,1500); });
   $("#expB").onclick=exportJson;
-  bindSyncCard(); bindLockCard(); $("#impB").onclick=()=>$("#fileIn").click(); $("#csvB").onclick=exportCsv;
+  bindSyncCard(); bindLockCard();
+  const appMsg = ()=>`Orchard — a free, private net-worth tracker. Open it in Safari, then Share → Add to Home Screen. Quick guide: ${guideUrl()}`;
+  $("#shareApp").onclick=async()=>{ if(navigator.share){ try{ await navigator.share({title:"Orchard", text:appMsg(), url:appLink()}); }catch(e){} } else $("#copyApp").click(); };
+  $("#copyApp").onclick=async()=>{ try{ await navigator.clipboard.writeText(appLink()+"\n"+appMsg()); toast("📋 App link copied — it doesn't include your data"); }catch(e){ toast(appLink()); } }; $("#impB").onclick=()=>$("#fileIn").click(); $("#csvB").onclick=exportCsv;
   $("#demoB").onclick=()=>confirmBox("Load demo data?",CLOUD?"This replaces the family data for everyone in family sync with a sample household.":"This replaces your current data with a sample household.","Load demo",()=>{ S=demoData(); save(); go("overview"); });
   $("#eraseB").onclick=()=>confirmBox("Erase all data?",CLOUD?"This deletes everything on this device and turns off family sync here. The family file and other devices aren't changed.":"This deletes every account and check-in in this browser. It can't be undone unless you have a backup file.","⚠️ Erase",()=>{ localStorage.removeItem(KEY); CLOUD=null; saveCloud(); syncState="off"; LOCKC=null; LOCKED=false; saveLock(); S=null; draft=null; view="overview"; render(); });
 }
