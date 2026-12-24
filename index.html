@@ -62,6 +62,9 @@ nav#nav{display:flex;gap:4px;flex-wrap:wrap}
 .ciBtn{padding:7px 14px}
 .ciBtn[aria-pressed="true"]{filter:brightness(.9)}
 .subnav{margin:18px 0 -6px}
+.demobar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:color-mix(in srgb,var(--warn) 18%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);border-radius:14px;padding:10px 14px;margin:14px 0 0;font-size:14px}
+.demobar b{font-weight:650} .demobar .spacer{flex:1}
+.brand{cursor:pointer}
 .subnav .seg button{padding:7px 16px;font-size:14px}
 .brand > div{min-width:0} .brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 #tabbar{display:none}
@@ -516,11 +519,11 @@ async function createGist(cfg, env){
   const g=await gh(cfg, "/gists", {method:"POST", body:JSON.stringify({description:"Orchard - encrypted family sync (unreadable without the family passphrase)", public:false, files:{[GFILE]:{content:JSON.stringify(env)}}})});
   return g.id;
 }
-function cloudPush(){ if(!CLOUD || !S) return; clearTimeout(pushT); syncState="pending"; renderSyncBadge();
+function cloudPush(){ if(!CLOUD || !S || S.demo) return; clearTimeout(pushT); syncState="pending"; renderSyncBadge();
   pushT=setTimeout(()=>{ pushT=null; cloudSync(); }, 1500); }
 // mode: "auto" (newest wins, ask if both changed) · "pull" (take the family copy) · "push" (this device's copy wins)
 async function cloudSync(mode="auto"){
-  if(!CLOUD) return false;
+  if(!CLOUD || (S && S.demo)) return false;
   if(syncBusy){ syncAgain=true; return false; }
   syncBusy=true; let changed=false;
   try{
@@ -1042,6 +1045,23 @@ function subNav(){
   const g=groupOf(view); if(!g || g.views.length<2) return "";
   return `<div class="subnav"><div class="seg" role="tablist">${g.views.map(([k,l])=>`<button role="tab" data-sv="${k}" aria-pressed="${view===k}">${l}</button>`).join("")}</div></div>`;
 }
+const DEMO_STASH = KEY+".beforeDemo";
+function demoBar(){
+  if(!S || !S.demo) return "";
+  const back = !!localStorage.getItem(DEMO_STASH);
+  return `<div class="demobar" role="status"><span>🧪 <b>You're looking at sample data.</b> Explore freely — nothing here is real${CLOUD?", and it isn't synced":""}.</span><span class="spacer"></span>
+    ${back?`<button class="btn sm primary" id="demoBack">↩︎ Back to my data</button>`:`<button class="btn sm" id="demoExit">Exit sample</button><button class="btn sm primary" id="demoOwn">🌱 Start with my own</button>`}</div>`;
+}
+function exitDemo(){
+  const prev=localStorage.getItem(DEMO_STASH);
+  if(prev){ S=normalize(JSON.parse(prev)); localStorage.removeItem(DEMO_STASH); localStorage.setItem(KEY, JSON.stringify(S)); go("overview"); toast("↩︎ Your data is back"); }
+  else { localStorage.removeItem(KEY); S=null; draft=null; view="overview"; render(); scrollTo({top:0}); }
+}
+function bindDemoBar(){
+  $("#demoExit")?.addEventListener("click", exitDemo);
+  $("#demoBack")?.addEventListener("click", exitDemo);
+  $("#demoOwn")?.addEventListener("click", ()=>{ S=blank(); save(); view="accounts"; render(); setTimeout(()=>editAccount(null),50); toast("🌱 Fresh start — add your first account"); });
+}
 function render(){
   applyTheme(); renderNav(); hideTip();
   const app=$("#app");
@@ -1053,13 +1073,15 @@ function render(){
     $("#cnRetry").onclick=async()=>{ syncState="checking"; render(); await cloudSync("pull"); render(); }; return; }
   if(!S){ app.innerHTML=welcomeView(); bindWelcome(); return; }
   const g=groupOf(view); if(g) lastInGroup[g.k]=view;
-  app.innerHTML = subNav() + `<div id="viewRoot"></div>`;
+  app.innerHTML = subNav() + demoBar() + `<div id="viewRoot"></div>`;
+  bindDemoBar();
   $$("[data-sv]",app).forEach(b=>b.onclick=()=>go(b.dataset.sv));
   ({overview:overviewView, review:reviewView, budget:budgetView, retire:retireView, rentals:rentalsView, checkin:checkinView, accounts:accountsView, debts:debtsView, history:historyView, settings:settingsView}[view]||overviewView)($("#viewRoot",app));
   requestAnimationFrame(()=>fitAll(app));
 }
 let rz, lastW=innerWidth; addEventListener("resize", ()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(Math.abs(innerWidth-lastW)<4) return; lastW=innerWidth; if(S && view==="overview"){ const y=scrollY; render(); scrollTo({top:y}); } else fitAll(); },150); });
 $("#ciBtn").onclick=()=>{ if(S) go("checkin"); };
+$(".brand").addEventListener("click", ()=>{ if(S && !LOCKED) go("overview"); });
 function showGuide(){
   const step=(i,t,d,v)=>`<div class="gstep"><div class="gnum">${i}</div><div><b>${t}</b><div class="small ink2">${d}</div>${v&&S?`<button class="btn sm" data-gg="${v}" style="margin-top:6px">Open</button>`:""}</div></div>`;
   const bg=modal("❓ How to use Orchard", `
@@ -1335,7 +1357,7 @@ function bindWelcome(){
     if(CLOUD && w!=="import" && !confirm("This replaces the family data for everyone in family sync. Continue?")) return;
     if(w==="fresh"){ S=blank(); save(); view="accounts"; render(); setTimeout(()=>editAccount(null),50); }
     if(w==="import") $("#fileIn").click();
-    if(w==="demo"){ S=demoData(); save(); go("overview"); toast("🧪 Demo data loaded. Erase it anytime in Settings."); }
+    if(w==="demo"){ S=demoData(); save(); go("overview"); }
   });
 }
 $("#fileIn").onchange=async e=>{
@@ -2450,7 +2472,7 @@ function settingsView(app){
    <div class="card"><h2>📊 Import a spreadsheet</h2><p class="note">Bring in history from Excel or Numbers: save it as <b>CSV</b> with one row per account and one column per date. Columns: <code>Type, Category, Account, Owner</code>, then dates like <code>2025-12-31</code>.</p>
      <div class="row"><button class="btn" id="csvT">📄 Download template</button><button class="btn primary" id="csvI">📊 Import CSV</button></div></div>
    <div class="card"><h2>🧹 Start over</h2><p class="note">Erase everything in this browser. Export a backup first.</p>
-     <div class="row"><button class="btn" id="demoB">🧪 Load demo data</button><button class="btn danger" id="eraseB">⚠️ Erase all data</button></div></div>
+     <div class="row"><button class="btn" id="demoB">🧪 Look at sample data</button><button class="btn danger" id="eraseB">⚠️ Erase all data</button></div></div>
   </div>`;
   $("#guideB").onclick=showGuide; $("#startB").onclick=()=>{ S.settings.hideStart=false; save(); go("overview"); };
   $$("#thSeg button").forEach(b=>b.onclick=()=>{ S.settings.theme=b.dataset.th; save(); applyTheme(); $$("#thSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); toast("🎨 Theme: "+b.textContent.trim(),null,null,1500); });
@@ -2464,7 +2486,7 @@ function settingsView(app){
   const appMsg = ()=>`Orchard — a free, private net-worth tracker. Open it in Safari, then Share → Add to Home Screen. Quick guide: ${guideUrl()}`;
   $("#shareApp").onclick=async()=>{ if(navigator.share){ try{ await navigator.share({title:"Orchard", text:appMsg(), url:appLink()}); }catch(e){} } else $("#copyApp").click(); };
   $("#copyApp").onclick=async()=>{ try{ await navigator.clipboard.writeText(appLink()+"\n"+appMsg()); toast("📋 App link copied — it doesn't include your data"); }catch(e){ toast(appLink()); } }; $("#impB").onclick=()=>$("#fileIn").click(); $("#csvB").onclick=exportCsv;
-  $("#demoB").onclick=()=>confirmBox("Load demo data?",CLOUD?"This replaces the family data for everyone in family sync with a sample household.":"This replaces your current data with a sample household.","Load demo",()=>{ S=demoData(); save(); go("overview"); });
+  $("#demoB").onclick=()=>confirmBox("Look at sample data?","Your own data is set aside (not deleted) while you explore. Tap “Back to my data” on any page to return.","🧪 Show sample",()=>{ if(!S.demo) localStorage.setItem(DEMO_STASH, JSON.stringify(S)); S=demoData(); save(); go("overview"); });
   $("#eraseB").onclick=()=>confirmBox("Erase all data?",CLOUD?"This deletes everything on this device and turns off family sync here. The family file and other devices aren't changed.":"This deletes every account and check-in in this browser. It can't be undone unless you have a backup file.","⚠️ Erase",()=>{ localStorage.removeItem(KEY); CLOUD=null; saveCloud(); syncState="off"; LOCKC=null; LOCKED=false; saveLock(); S=null; draft=null; view="overview"; render(); });
 }
 function download(name, text, type){ const b=new Blob([text],{type}); const u=URL.createObjectURL(b); const a=document.createElement("a"); a.href=u; a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); }
@@ -2583,6 +2605,7 @@ function demoData(){
       [ids.roth]:Math.round(30000*(1+0.5*t+w)+q*1500), [ids.brk]:Math.round(40000*(1+0.5*t+w)+q*2000), [ids.emp]:Math.round(35000*(1+0.3*t+w*2)),
       [ids.home]: q<4?620000: q<8?650000:680000, [ids.c529]:8000+q*1200,
       [ids.mtg]:Math.round(480000-q*2600), [ids.car]:Math.max(0,24000-q*1500), [ids.cc]: q%4===3?6200:2100}}); }
+  d.demo=true;
   return normalize(d);
 }
 
