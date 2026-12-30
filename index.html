@@ -11,15 +11,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#2a78d6">
+<meta name="theme-color" content="#266cc1">
 <style>
 :root{
   color-scheme:light;
   --bg:#f1f1ee; --card:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#6b6a65;
   --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,.10); --wash:rgba(42,120,214,.08);
-  --accent:#2a78d6; --accent-ink:#fff;
+  --accent:#266cc1; --accent-ink:#fff; --accent-fill:#266cc1;
   --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300;
-  --pos:#2a78d6; --neg:#e34948;
+  --pos:#2a78d6; --neg:#e34948; --neg-text:#c13e3d;
   --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b;
   --up:#006300; --down:#d03b3b;
   --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.05);
@@ -29,7 +29,7 @@
     color-scheme:dark;
     --bg:#0d0d0d; --card:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
     --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10); --wash:rgba(57,135,229,.14);
-    --accent:#3987e5;
+    --accent:#3987e5; --accent-fill:#3275c7; --neg-text:#e66767;
     --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300;
     --pos:#3987e5; --neg:#e66767; --up:#0ca30c; --down:#e66767;
     --shadow:0 1px 2px rgba(0,0,0,.4);
@@ -39,7 +39,7 @@
   color-scheme:dark;
   --bg:#0d0d0d; --card:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
   --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10); --wash:rgba(57,135,229,.14);
-  --accent:#3987e5;
+  --accent:#3987e5; --accent-fill:#3275c7; --neg-text:#e66767;
   --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300;
   --pos:#3987e5; --neg:#e66767; --up:#0ca30c; --down:#e66767;
   --shadow:0 1px 2px rgba(0,0,0,.4);
@@ -58,10 +58,13 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .brand small{display:block;font-weight:400;color:var(--ink2);font-size:12px}
 nav#nav{display:flex;gap:4px;flex-wrap:wrap}
 .hbtns{display:flex;gap:6px;flex:none}
-.iconbtn[aria-pressed="true"]{background:var(--accent);border-color:transparent}
+.iconbtn[aria-pressed="true"]{background:var(--accent-fill);border-color:transparent}
 .ciBtn{padding:7px 14px}
 .ciBtn[aria-pressed="true"]{filter:brightness(.9)}
 .subnav{margin:18px 0 -6px}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px -6px -4px;min-height:44px}
+.nb-back,.nb-act{border:0;background:none;color:var(--accent);font:inherit;font-size:17px;padding:8px 6px;min-height:44px;cursor:pointer;border-radius:10px}
+.nb-act{font-weight:650} .nb-back:active,.nb-act:active{opacity:.55}
 .demobar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:color-mix(in srgb,var(--warn) 18%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);border-radius:14px;padding:10px 14px;margin:14px 0 0;font-size:14px}
 .demobar b{font-weight:650} .demobar .spacer{flex:1}
 .brand{cursor:pointer}
@@ -69,11 +72,15 @@ nav#nav{display:flex;gap:4px;flex-wrap:wrap}
 .brand > div{min-width:0} .brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 #tabbar{display:none}
 body.cloak #app, body.cloak #tabbar, body.cloak #toast{filter:blur(22px)}
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important} }
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ibtn{position:relative} .ibtn::after{content:"";position:absolute;inset:-6px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--accent-fill);vertical-align:-4px;margin-right:6px}
 body.locked header, body.locked #tabbar{display:none}
 body.locked .wrap{padding-top:0}
 .lk{min-height:calc(100vh - 8px);min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .lk-ic{width:62px;height:62px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.22);margin-bottom:16px}
-.lk-t{font-size:20px;font-weight:600;letter-spacing:-.2px}
+.lk-t{font-size:20px;font-weight:600;letter-spacing:-.2px;margin:0}
 .lk-sub{font-size:14px;color:var(--ink2);margin-top:4px}
 .lk-dots{display:flex;gap:18px;height:16px;align-items:center;margin-top:22px}
 .lk-dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--ink);display:block;transition:background .1s}
@@ -145,13 +152,13 @@ h2{font-size:16px;margin:0 0 2px}
 /* buttons */
 .btn{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;display:inline-flex;gap:6px;align-items:center}
 .btn:hover{background:var(--wash)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.primary{background:var(--accent-fill);color:var(--accent-ink);border-color:transparent}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.danger{color:var(--crit)}
 .btn.sm{padding:5px 10px;font-size:13px}
 .seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)}
 .seg button{border:0;background:transparent;padding:6px 12px;cursor:pointer;color:var(--ink2)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent-fill);color:var(--accent-ink);font-weight:600}
 /* forms */
 label.f{display:grid;gap:4px;font-size:13px;color:var(--ink2)}
 input[type=text],input[type=number],input[type=date],select,textarea{border:1px solid var(--border);background:var(--bg);border-radius:10px;padding:8px 10px;width:100%;color:var(--ink)}
@@ -194,7 +201,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--wash)}
 .alist .it.arch{opacity:.55}
 /* debts */
 .bar{height:8px;border-radius:99px;background:var(--grid);overflow:hidden}
-.bar > i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar > i{display:block;height:100%;background:var(--accent-fill);border-radius:99px}
 /* charts */
 svg text{fill:var(--muted);font-size:11.5px}
 svg .gl{stroke:var(--grid);stroke-width:1}
@@ -246,7 +253,7 @@ svg .lbl2{fill:var(--ink2);font-size:12px}
 .wl .opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;font:inherit;color:var(--ink)}
 .wl .opt .e{font-size:26px;flex:none;width:34px;text-align:center}
 .wl .opt b{display:block;font-size:16px} .wl .opt small{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px;line-height:1.35}
-.wl .wl-main{background:var(--accent);color:var(--accent-ink);border-color:transparent;padding:18px}
+.wl .wl-main{background:var(--accent-fill);color:var(--accent-ink);border-color:transparent;padding:18px}
 .wl .wl-main b{font-size:18px} .wl .wl-main small{color:inherit;opacity:.88}
 .wl-go{margin-left:auto;font-size:30px;line-height:1;opacity:.9}
 .wl-alt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
@@ -273,8 +280,8 @@ svg .lbl2{fill:var(--ink2);font-size:12px}
   #tabbar button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;border-radius:10px;cursor:pointer;color:var(--ink2);min-height:50px}
   #tabbar .ti{font-size:22px;line-height:1.15} #tabbar .tl{font-size:11px;font-weight:600}
   #tabbar button[aria-current="page"]{color:var(--accent)} #tabbar button[aria-current="page"] .ti{background:var(--wash);border-radius:12px;padding:0 12px}
-  #tabbar .tb-main .ti{background:var(--accent);border-radius:14px;padding:3px 13px;margin-top:-10px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
-  #tabbar .tb-main[aria-current="page"] .ti{background:var(--accent)}
+  #tabbar .tb-main .ti{background:var(--accent-fill);border-radius:14px;padding:3px 13px;margin-top:-10px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+  #tabbar .tb-main[aria-current="page"] .ti{background:var(--accent-fill)}
   body.has-tabs .wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   body.has-tabs .sticky{bottom:calc(62px + env(safe-area-inset-bottom))}
   body.has-tabs #toast{bottom:calc(140px + env(safe-area-inset-bottom))}
@@ -294,7 +301,7 @@ svg .lbl2{fill:var(--ink2);font-size:12px}
 .dleg b,.taxrow b.money,.alist .it b{white-space:nowrap}
 .mini td,.mini th{padding:5px 8px;font-size:13px}
 .gstep{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--grid)} .gstep:first-of-type{border-top:0}
-.gnum{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+.gnum{width:26px;height:26px;border-radius:50%;background:var(--accent-fill);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:13px}
 .sstep{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--border);background:var(--bg);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600}
 .sstep:hover{outline:2px solid var(--accent)} .sstep.done{opacity:.6;font-weight:400} .sic{font-size:18px}
 .vestplan{margin-top:10px;padding:10px 12px;border:1px dashed var(--border);border-radius:12px}
@@ -334,7 +341,7 @@ svg .mk:focus-visible{outline:2px solid var(--accent)}
 .rhead{margin:10px 0 12px}
 .review .rsec{margin-bottom:12px}
 .review .rsec h2{display:flex;align-items:center;gap:8px;font-size:16px;margin:0 0 8px}
-.rnum{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;flex:none}
+.rnum{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-fill);color:#fff;font-size:12px;font-weight:700;flex:none}
 .review h3{font-size:14px;margin:12px 0 6px}
 .rtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .rtile{border:1px solid var(--border);border-radius:10px;padding:8px 10px;min-width:0}
@@ -1045,6 +1052,12 @@ function subNav(){
   const g=groupOf(view); if(!g || g.views.length<2) return "";
   return `<div class="subnav"><div class="seg" role="tablist">${g.views.map(([k,l])=>`<button role="tab" data-sv="${k}" aria-pressed="${view===k}">${l}</button>`).join("")}</div></div>`;
 }
+// iPhone-style top bar: back on the left, optional action on the right
+const navBar = (back="‹ Home", right="") => `<div class="navbar"><button class="nb-back" id="nbBack" type="button">${back}</button>${right}</div>`;
+const blankStart = ()=> !!S && !S.accounts.length && !S.snapshots.length && !CLOUD && !S.demo;   // just tapped Get started, nothing entered yet
+function backToWelcome(){ localStorage.removeItem(KEY); S=null; draft=null; view="overview"; render(); scrollTo({top:0}); }
+// any top bar without its own handler: back to Welcome while there's no data yet, otherwise Home
+document.addEventListener("click", e=>{ const b=e.target.closest && e.target.closest("#nbBack"); if(!b || b.onclick) return; blankStart() ? backToWelcome() : go("overview"); });
 const DEMO_STASH = KEY+".beforeDemo";
 function demoBar(){
   if(!S || !S.demo) return "";
@@ -1135,7 +1148,7 @@ function createDialog(){
    <label class="f">Passphrase again<input type="password" id="cP2" autocomplete="new-password"></label>
    <label class="f">Name this device<input type="text" id="cDev" value="${esc(guessDevice())}" placeholder="e.g. Alex's iPhone"></label>
    <p class="small ink2">🔐 Your data is locked with the passphrase on this device before upload — GitHub only stores unreadable text. Write the passphrase down: nobody can recover it.</p>
-   <p class="small" id="cErr" style="color:var(--neg);min-height:1em"></p>`,
+   <p class="small" id="cErr" style="color:var(--neg-text);min-height:1em"></p>`,
    [{label:"Cancel"},{label:"☁️ Turn on", cls:"primary", fn:bg=>{ doCreate(bg); return false; }}]);
 }
 async function doCreate(bg){
@@ -1160,7 +1173,7 @@ function joinDialog(j){
    <label class="f">Name this device<input type="text" id="jDev" value="${esc(guessDevice())}" placeholder="e.g. Sam's iPhone"></label>
    ${S&&S.snapshots.length?`<p class="small ink2">The family data will replace what's on this device now.</p>`:""}
    ${isIOS()&&!standalone()?`<p class="small ink2">📱 Using the app from the Home Screen? Join from inside the Home Screen app — it keeps its own copy, separate from Safari.</p>`:""}
-   <p class="small" id="jErr" style="color:var(--neg);min-height:1em"></p>`,
+   <p class="small" id="jErr" style="color:var(--neg-text);min-height:1em"></p>`,
    [{label:"Cancel"},{label:"👪 Join", cls:"primary", fn:bg=>{ doJoin(bg); return false; }}]);
 }
 async function doJoin(bg){
@@ -1231,7 +1244,7 @@ const PAD_LET=["","","ABC","DEF","GHI","JKL","MNO","PQRS","TUV","WXYZ"];
 const padKey = n => `<button class="lk-k" data-n="${n}" aria-label="${n}"><b>${n}</b><small>${PAD_LET[n]}</small></button>`;
 const FACE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M8.5 9v1.6M15.5 9v1.6M12 9v4.2h-1M9 16.2c1.7 1.2 4.3 1.2 6 0"/></svg>`;
 function padHTML(o){
-  return `<div class="lk">${o.icon?`<img class="lk-ic" src="${o.icon}" alt="">`:""}<div class="lk-t">${esc(o.title)}</div>${o.sub?`<div class="lk-sub">${esc(o.sub)}</div>`:""}
+  return `<div class="lk">${o.icon?`<img class="lk-ic" src="${o.icon}" alt="">`:""}<h1 class="lk-t">${esc(o.title)}</h1>${o.sub?`<div class="lk-sub">${esc(o.sub)}</div>`:""}
     <div class="lk-dots" data-pd="dots" aria-live="polite"></div><div class="lk-err" data-pd="err" aria-live="assertive"></div>
     <div class="lk-pad">${[1,2,3,4,5,6,7,8,9].map(padKey).join("")}${o.left||"<span></span>"}${padKey(0)}<button class="lk-k lk-fn" data-pd="del" aria-label="Delete">Delete</button></div>
     ${o.len?"":`<button class="lk-link" data-pd="ok"><b>OK</b></button>`}${o.foot||""}</div>`;
@@ -1396,7 +1409,7 @@ function overviewView(app){
   const startCard = S.settings.hideStart || steps.every(x=>x[2]) ? "" : `<div class="card start" style="margin-top:18px"><div class="row"><h2>👋 Start here</h2><span class="small ink2">${steps.filter(x=>x[2]).length} of ${steps.length} done</span><span class="spacer"></span><button class="btn sm" id="hideStart">Hide</button></div>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px;margin-top:8px">${steps.map(([i,t,d,v])=>`<button class="sstep ${d?"done":""}" data-go="${v}"><span class="sic">${d?"✅":i}</span><span>${t}</span></button>`).join("")}</div>
     <p class="small ink2" style="margin:8px 0 0">New here? Press <b>❓</b> at the top for a 1-minute guide.</p></div>`;
-  app.innerHTML=`${startCard}
+  app.innerHTML=`<h1 class="sr-only">Home — net worth overview</h1>${startCard}
   <div class="hero"><div class="stack">
     <div class="card">
       <div class="row"><span class="ink2">💰 Net worth ${info("What you own minus what you owe."+(st.include529?"":" Education (529) savings are not counted — change in Settings."))}</span><span class="spacer"></span>
@@ -1427,7 +1440,7 @@ function overviewView(app){
       <p class="note">Where your money sits each year.</p><div class="chart" id="cBars"></div></div>
     <div class="card"><h2><span class="ic">🥧</span>Asset mix today</h2><p class="note">Share of total assets by category.</p><div class="chart" id="cDonut"></div></div>
     <div class="card"><h2><span class="ic">🔍</span>What changed since end of ${P?dt(P.date).getFullYear():"last year"}</h2>
-      <p class="note">${P?`Net worth ${ch>=0?"rose":"fell"} <b class="money">${money(Math.abs(ch))}</b>. <span style="color:var(--pos)">■</span> raised it · <span style="color:var(--neg)">■</span> lowered it.`:"Available after your second year of check-ins."}</p><div class="chart" id="cDrv"></div></div>
+      <p class="note">${P?`Net worth ${ch>=0?"rose":"fell"} <b class="money">${money(Math.abs(ch))}</b>. <span style="color:var(--pos)">■</span> raised it · <span style="color:var(--neg-text)">■</span> lowered it.`:"Available after your second year of check-ins."}</p><div class="chart" id="cDrv"></div></div>
   </div>
   <div class="card" style="margin-top:14px"><h2><span class="ic">🎯</span>Goal projection ${info("A simple what-if, not a promise. Investments grow at your return plus what you save each year; property grows at the home-value rate; debts stay as they are (count extra debt payments as saving).")}</h2>
     <p class="note">Where you could be if you keep going. Change any box — the chart updates.</p>
@@ -1805,7 +1818,7 @@ function applyAutoFill(quiet=false){
   if(!quiet) toast(n? `⚡ Auto-filled ${n} balance${n>1?"s":""} from ${fmtDate(draft.base.date)} to ${fmtDate(draft.date)} — check the blue rows` : `No scheduled payments between ${fmtDate(draft.base.date)} and ${fmtDate(draft.date)}`, null, null, 4000);
 }
 function checkinView(app){
-  if(!S.accounts.length){ app.innerHTML=`<h1>✏️ Check-in</h1><div class="card empty"><div style="font-size:40px">📋</div><h2>Add your accounts first</h2><p>A check-in records the balance of each account on a date.</p><button class="btn primary" onclick="go('accounts')">➕ Add accounts</button></div>`; return; }
+  if(!S.accounts.length){ app.innerHTML=`${navBar(blankStart()?"‹ Welcome":"‹ Home")}<h1>✏️ Check-in</h1><div class="card empty"><div style="font-size:40px">📋</div><h2>Add your accounts first</h2><p>A check-in records the balance of each account on a date.</p><button class="btn primary" onclick="go('accounts')">➕ Add accounts</button></div>`; return; }
   if(!draft) startDraft(null);
   const base=draft.base;
   const shown=[...S.accounts].sort(acctOrder).filter(a=>draft.values[a.id]!==undefined || (!a.archivedOn));
@@ -1821,7 +1834,8 @@ function checkinView(app){
        <label><input type="checkbox" data-af="always" ${AF.always?"checked":""}> Do this for every new check-in</label></div>
      ${missing.length?`<p class="small ink2" style="margin:6px 0 0">Not auto-filled (no payment or rate saved): ${esc(missing.join(", "))}. Add them in 📋 Accounts → ✏️.</p>`:""}</div>`;
   const qd=k=>{ const d=new Date(); if(k==="month") return iso(new Date(d.getFullYear(),d.getMonth()+1,0)); if(k==="quarter"){ const q=Math.floor(d.getMonth()/3); return iso(new Date(d.getFullYear(),q*3+3,0)); } if(k==="year") return iso(new Date(d.getFullYear(),11,31)); return todayIso(); };
-  app.innerHTML=`<h1>✏️ ${draft.editing?"Edit check-in":"New check-in"}</h1>
+  draft._start ??= JSON.stringify(draft.values)+"|"+(draft.note||"")+"|"+draft.date;
+  app.innerHTML=`${navBar("‹ Home", `<button class="nb-act" id="ciSaveTop" type="button">Save</button>`)}<h1>✏️ ${draft.editing?"Edit check-in":"New check-in"}</h1>
    <p class="sub">${base?`Filled in with your balances from ${esc(fmtDate(base.date))} — just change what moved.`:"Enter today's balance for each account."} Tip: type <b>12.5k</b>, <b>1.2m</b> or <b>7022+542</b>. Debts are entered as positive amounts.</p>
    <div class="card" style="margin-bottom:14px"><div class="row">
      <label class="f" style="width:180px">📅 Date<input type="date" id="dDate" value="${esc(draft.date)}"></label>
@@ -1868,6 +1882,9 @@ function checkinView(app){
   $("#addAcct").onclick=()=>editAccount(null, true);
   $("#resetVals").onclick=()=>{ const keep=draft.editing; const d=draft.date, n=draft.note; startDraft(keep); draft.date=d; draft.note=n; draft.auto={}; draft.manual={}; S.settings.autoFill.always=false; render(); toast("↺ Values reset"); };
   $("#cancelCi").onclick=()=>{ draft=null; go(S.snapshots.length?"overview":"accounts"); };
+  $("#ciSaveTop").onclick=()=>$("#saveCi").click();
+  $("#nbBack").onclick=()=>{ const leave=()=>{ draft=null; go("overview"); };
+    if(JSON.stringify(draft.values)+"|"+(draft.note||"")+"|"+draft.date !== draft._start) confirmBox("Leave this check-in?","The balances you typed here won't be saved.","Leave without saving",leave); else leave(); };
   $("#saveCi").onclick=saveCheckin;
 }
 function fmtIn(v){ if(v===""||v==null) return ""; const n=typeof v==="number"?v:parseMoney(v); if(n===null||isNaN(n)) return String(v); return n.toLocaleString("en-US",{maximumFractionDigits:2}); }
@@ -1908,13 +1925,13 @@ function accountsView(app){
       <b class="money nw">${money(t)}</b><span class="muted small nw gs">${total?pct(t/total,0):""}</span><span class="chev">›</span></summary>
       ${g.items.map(a=>`<div class="arow ${a.archivedOn?"arch":""}"><span class="ic">${a.icon}</span><div class="nmw"><div class="nm">${esc(a.name)}</div>${meta(a)?`<div class="meta">${esc(meta(a))}</div>`:""}</div>
         <b class="money tnum nw">${L?money(val(a)):""}</b><button class="btn sm" data-e="${a.id}" aria-label="Edit ${esc(a.name)}">✏️</button></div>`).join("")}</details>`; };
-  app.innerHTML=`<h1>📋 Accounts</h1><p class="sub">${L?`<span class="tag">As of ${esc(fmtDate(L.date))}</span> `:""}Everything you own and owe, from your latest check-in. Open a group to see its accounts; ✏️ edits or archives one.</p>
+  app.innerHTML=`${blankStart()?navBar("‹ Welcome"):""}<h1>📋 Accounts</h1><p class="sub">${L?`<span class="tag">As of ${esc(fmtDate(L.date))}</span> `:""}Everything you own and owe, from your latest check-in. Open a group to see its accounts; ✏️ edits or archives one.</p>
    ${L?`<div class="grid kpis">${kpi("🧱","What you own",M(L.assets),`${owns.reduce((t,g)=>t+g.items.length,0)} accounts`,"All assets in your latest check-in.")}${kpi("🧾","What you owe",M(L.debts),`${owes.reduce((t,g)=>t+g.items.length,0)} debts`,"All debts in your latest check-in.")}${kpi("💰","Net worth",M(L.nw),esc(fmtDate(L.date)),"What you own minus what you owe.")}</div>
    <div class="grid g2" style="margin-top:14px">
      <div class="card"><h2><span class="ic">🥧</span>What you own</h2><p class="note">By category. Hover a slice for details.</p><div class="chart" id="aPie"></div></div>
      <div class="card"><h2><span class="ic">🧾</span>What you owe</h2><p class="note">Largest debts first.</p><div class="chart" id="aDebt"></div></div></div>`:""}
    <div class="row" style="margin:16px 0 10px"><button class="btn primary" id="newA">➕ Add account</button>
-    <input type="text" id="flt" placeholder="🔎 Search name, owner or address" value="${esc(acctFilter)}" style="max-width:280px">
+    <input type="search" id="flt" aria-label="Search accounts" placeholder="🔎 Search name, owner or address" value="${esc(acctFilter)}" style="max-width:280px">
     <label class="small ink2 nw"><input type="checkbox" id="arch" ${showArch?"checked":""}> Show archived (${nArch})</label><span class="spacer"></span>
     <button class="btn sm" id="xAll">${groups.every(g=>openGroups.has("g-"+g.c.key))?"▴ Collapse all":"▾ Expand all"}</button></div>
    ${groups.length?`<div class="grid g2">
@@ -1951,7 +1968,7 @@ function editAccount(id, fromCheckin=false){
     <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
       <label class="f">Category<select id="aC">${catOpts(a.kind)}</select></label>
       <label class="f">Owner (optional)<input type="text" id="aO" list="owners" value="${esc(a.owner||"")}" placeholder="e.g. Alex, Sam, Joint"><datalist id="owners">${owners.map(o=>`<option value="${esc(o)}">`).join("")}</datalist></label></div>
-    <div class="f"><span>Icon</span><div class="icons" id="aI">${ICONS.map(i=>`<button type="button" aria-pressed="${a.icon===i}" data-i="${i}">${i}</button>`).join("")}</div></div>
+    <div class="f"><span>Icon</span><div class="icons" id="aI">${ICONS.map(i=>`<button type="button" aria-pressed="${a.icon===i}" aria-label="Icon ${i}" data-i="${i}">${i}</button>`).join("")}</div></div>
     <div id="debtF" style="display:${a.kind==="debt"?"grid":"none"};grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:10px">
       <label class="f">Interest rate % ${info("Annual rate (APR). Use 0 during a 0% promo.")}<input type="number" step="0.01" id="aR" value="${esc(a.rate??"")}"></label>
       <label class="f">Monthly payment<input type="number" step="1" id="aP" value="${esc(a.payment??"")}"></label>
@@ -2154,8 +2171,8 @@ function savingsRateCard(){
     ${have.length?`<div class="chart" id="srChart"></div>`:`<p class="small ink2">📝 Add gross income below to see your savings rate and its trend.</p>`}
     <div class="tw"><table><thead><tr><th>Year</th><th>401(k) — you</th><th>Match</th><th>IRA / Roth</th><th>HSA</th><th>Taxable (net)</th><th>Gross income</th><th>Rate: your money</th><th>Rate: incl. match</th></tr></thead><tbody>
     ${rows.map(r=>`<tr><td>${r.y}${r.y>"2026"?' <span class="tag">plan</span>':""}</td><td class="money">${money(r.you)}</td><td class="money">${money(r.match)}</td><td class="money">${money(r.ira)}</td><td class="money">${money(r.hsa)}</td>
-      <td><input class="money-in" inputmode="decimal" data-sr="${r.y}" data-k="taxable" value="${r.taxable!=null?esc(fmtIn(r.taxable)):""}" placeholder="enter" style="max-width:120px"></td>
-      <td><input class="money-in" inputmode="decimal" data-sr="${r.y}" data-k="gross" value="${r.gross!=null?esc(fmtIn(r.gross)):""}" placeholder="enter" style="max-width:130px"></td>
+      <td><input class="money-in" inputmode="decimal" data-sr="${r.y}" data-k="taxable" aria-label="Taxable investing ${r.y}" value="${r.taxable!=null?esc(fmtIn(r.taxable)):""}" placeholder="enter" style="max-width:120px"></td>
+      <td><input class="money-in" inputmode="decimal" data-sr="${r.y}" data-k="gross" aria-label="Gross income ${r.y}" value="${r.gross!=null?esc(fmtIn(r.gross)):""}" placeholder="enter" style="max-width:130px"></td>
       <td>${r.rOwn==null?"–":`<b>${pct(r.rOwn)}</b>`}</td><td>${r.rAll==null?"–":`<b>${pct(r.rAll)}</b>`}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
 function drawSavingsRate(){
@@ -2435,7 +2452,7 @@ function historyView(app){
 function settingsView(app){
   const st=S.settings;
   const num=(k,lab,tipT,pre="")=>`<label class="f">${lab} ${info(tipT)}<input type="number" min="0" step="1" data-s="${k}" value="${esc(st[k]??"")}" placeholder="${pre}"></label>`;
-  app.innerHTML=`<h1>⚙️ Settings</h1><p class="sub">Your targets power the tips on the Overview page.</p>
+  app.innerHTML=`${navBar()}<h1>⚙️ Settings</h1><p class="sub">Your targets power the tips on the Overview page.</p>
   <div class="card" style="margin-bottom:14px"><h2>🎨 Appearance</h2><p class="note">Changes apply right away on this device.</p>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px">
      <div><div class="small ink2" style="margin-bottom:6px">Theme</div><div class="seg" id="thSeg">${[["auto","🖥️ Match my computer"],["light","☀️ Light"],["dark","🌙 Dark"]].map(([k,l])=>`<button data-th="${k}" aria-pressed="${st.theme===k}">${l}</button>`).join("")}</div></div>
@@ -2474,6 +2491,7 @@ function settingsView(app){
    <div class="card"><h2>🧹 Start over</h2><p class="note">Erase everything in this browser. Export a backup first.</p>
      <div class="row"><button class="btn" id="demoB">🧪 Look at sample data</button><button class="btn danger" id="eraseB">⚠️ Erase all data</button></div></div>
   </div>`;
+  $("#nbBack").onclick=()=>go("overview");
   $("#guideB").onclick=showGuide; $("#startB").onclick=()=>{ S.settings.hideStart=false; save(); go("overview"); };
   $$("#thSeg button").forEach(b=>b.onclick=()=>{ S.settings.theme=b.dataset.th; save(); applyTheme(); $$("#thSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); toast("🎨 Theme: "+b.textContent.trim(),null,null,1500); });
   $$("#fsSeg button").forEach(b=>b.onclick=()=>{ S.settings.textSize=b.dataset.fs; save(); applyTheme(); $$("#fsSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); });
@@ -2500,7 +2518,7 @@ function exportJson(){
    <label class="f">Password again<input type="password" id="bP2" autocomplete="new-password"></label>
    ${CLOUD?`<label class="small blk"><input type="checkbox" id="bFam"> Use the family passphrase</label>`:""}
    <p class="small ink2">🔐 Keep the password somewhere safe — the file can't be opened without it.</p>
-   <p class="small" id="bErr" style="color:var(--neg);min-height:1em"></p>`,
+   <p class="small" id="bErr" style="color:var(--neg-text);min-height:1em"></p>`,
    [{label:"Cancel"},{label:"Save unlocked", fn:()=>{ exportPlain(); }},{label:"🔒 Save locked", cls:"primary", fn:bg=>{ doLockedExport(bg); return false; }}]);
   $("#bFam",bg)?.addEventListener("change", e=>{ ["#bP1","#bP2"].forEach(q=>{ const i=$(q,bg); i.disabled=e.target.checked; i.value=e.target.checked?CLOUD.pass:""; }); });
 }
@@ -2519,7 +2537,7 @@ function useImported(d){
 function openLocked(raw){
   modal("🔒 Locked backup", `<p class="ink2" style="margin-top:0">This backup is locked. Type the password it was saved with.</p>
    <label class="f">Password<input type="password" id="uP" autocomplete="current-password"></label>
-   <p class="small" id="uErr" style="color:var(--neg);min-height:1em"></p>`,
+   <p class="small" id="uErr" style="color:var(--neg-text);min-height:1em"></p>`,
    [{label:"Cancel"},{label:"🔓 Open", cls:"primary", fn:bg=>{ (async()=>{ try{ const d=await tryUnlockBackup(raw, $("#uP",bg).value); bg.remove(); useImported(d); }
        catch(e){ $("#uErr",bg).textContent = e.code==="badpass" ? "That password doesn't open this file." : "⚠️ "+(e.message||"Couldn't open the file"); } })(); return false; }}]);
 }

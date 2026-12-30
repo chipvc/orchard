@@ -20,6 +20,43 @@
   .cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:650;font-size:17px;padding:14px;border-radius:14px;margin:18px 0 6px}
   details{border-top:1px solid var(--line);padding:10px 0} details:first-of-type{border-top:0} summary{cursor:pointer;font-weight:600}
   footer{text-align:center;color:var(--ink2);font-size:13px;margin-top:22px}
+
+  /* ---------- animated walkthrough ---------- */
+  .demo{margin:18px auto 6px;max-width:360px}
+  .demo h2{text-align:center;font-size:18px;margin:0 0 10px}
+  .phone{position:relative;width:min(300px,82vw);aspect-ratio:9/18.6;margin:0 auto;border-radius:44px;background:#1b1b1d;padding:11px;box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 0 0 2px #3a3a3c}
+  .phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#000;z-index:5}
+  .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.35}
+  .scene{position:absolute;inset:0;padding:46px 14px 14px;display:flex;flex-direction:column;gap:8px;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .s-top{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px} .s-top img{width:22px;height:22px;border-radius:6px} .s-top small{display:block;font-weight:400;font-size:10.5px;color:var(--ink2)}
+  .s-h{font-size:17px;font-weight:700;margin:4px 0 0}
+  .s-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .s-row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);animation:slide .35s ease} .s-row:first-child{border-top:0}
+  @keyframes slide{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+  .s-row b{font-variant-numeric:tabular-nums} .neg{color:#c13e3d} @media (prefers-color-scheme:dark){.neg{color:#e66767}}
+  .s-btn{display:block;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px;font:inherit;font-weight:650;text-align:center}
+  .s-btn.primary{background:var(--accent);color:#fff;border-color:transparent} .pressed{transform:scale(.96);filter:brightness(.92);transition:transform .12s}
+  .s-in{min-width:84px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:4px 7px;background:var(--bg);font-variant-numeric:tabular-nums;min-height:24px}
+  .s-in.auto{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+  .chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink2)}
+  .up{display:inline-block;font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#0a8a3a 14%,transparent);color:#0a7a33} @media (prefers-color-scheme:dark){.up{color:#3ccf72}}
+  .big{font-size:30px;font-weight:750;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin:2px 0}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px} .kpis div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 9px;font-size:11px;color:var(--ink2)} .kpis b{display:block;color:var(--ink);font-size:14px}
+  .line{width:100%;height:70px} .line path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420} .line path.draw{transition:stroke-dashoffset 1.6s ease;stroke-dashoffset:0}
+  .pdots{display:flex;gap:12px;justify-content:center;margin:8px 0} .pdots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)} .pdots i.on{background:var(--ink)}
+  .ppad{display:grid;grid-template-columns:repeat(3,46px);gap:9px 16px;justify-content:center} .ppad span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 10%,transparent);font-size:19px;font-weight:300}
+  .tap{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(38,108,193,.35);border:2px solid rgba(38,108,193,.7);pointer-events:none;animation:tap .6s ease forwards;z-index:9}
+  @keyframes tap{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.25);opacity:0}}
+  .dt{position:absolute;left:12px;right:12px;bottom:16px;background:var(--ink);color:var(--bg);border-radius:12px;padding:9px 12px;font-size:12.5px;animation:fade .3s ease;z-index:8}
+  .cap{min-height:44px;text-align:center;font-size:15px;margin:12px 6px 4px;font-weight:550}
+  .bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 24px} .bar i{display:block;height:100%;width:0;background:var(--accent)}
+  .ctrl{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .ctrl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-width:34px;min-height:34px;padding:4px 10px;font:inherit;font-size:14px;cursor:pointer}
+  .ctrl button[aria-current="step"]{background:var(--accent);color:#fff;border-color:transparent}
+  .ctrl .play{font-weight:650;padding:4px 14px}
+  details.steps{margin-top:14px} details.steps>summary{font-weight:650;cursor:pointer;padding:10px 0;text-align:center;color:var(--accent)}
+  @media (prefers-reduced-motion: reduce){ .scene,.s-row,.dt{animation:none} .line path{transition:none!important;stroke-dashoffset:0} .tap{display:none} }
 </style>
 </head>
 <body><main>
@@ -27,6 +64,22 @@
 <p class="tag">A free, private way to see what you own and owe — and how it grows.</p></header>
 
 <a class="cta" href="./">Open Orchard</a>
+
+<div class="demo" id="demo" aria-label="Animated walkthrough of Orchard">
+  <h2>▶︎ See it in 40 seconds</h2>
+  <div class="phone"><div class="screen" aria-hidden="true"></div></div>
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <p class="cap" aria-live="polite"></p>
+  <div class="ctrl" role="group" aria-label="Walkthrough controls">
+    <button class="play" type="button">⏸ Pause</button>
+    <button type="button" data-k="0" aria-label="Step 1: Get started">1</button><button type="button" data-k="1" aria-label="Step 2: Add accounts">2</button>
+    <button type="button" data-k="2" aria-label="Step 3: Check in">3</button><button type="button" data-k="3" aria-label="Step 4: See your net worth">4</button>
+    <button type="button" data-k="4" aria-label="Step 5: Lock and back up">5</button><button type="button" data-k="5" aria-label="Step 6: Family sync">6</button>
+  </div>
+  <p class="muted" style="text-align:center;margin:6px 0 0">Sample data — a made-up family.</p>
+</div>
+
+<details class="steps"><summary>Prefer to read? All the steps in text</summary>
 
 <section><h2>📱 1. Install it (1 minute)</h2>
 <ul><li><b>iPhone or iPad:</b> open Orchard in <b>Safari</b> → tap <b>Share</b> → <b>Add to Home Screen</b>. From then on, open it from your Home Screen.</li>
@@ -53,6 +106,8 @@
 <li>Send your partner the <b>setup link</b> from the same page, and tell them the passphrase in person.</li>
 <li>They install Orchard, open it from the Home Screen, tap <b>Join your family</b>, and paste the link.</li></ol></section>
 
+</details>
+
 <section><h2>❓ Questions</h2>
 <details><summary>Is my information sent anywhere?</summary><p>No. It stays on your device. Only if you turn on family sync is a copy uploaded — encrypted first, so it can't be read without your passphrase.</p></details>
 <details><summary>Can the person who shared Orchard see my numbers?</summary><p>No. Everyone's data stays on their own device. The link only opens the app.</p></details>
@@ -61,5 +116,87 @@
 <details><summary>Does it connect to my bank?</summary><p>No. You type the balances yourself, which is why nothing about your accounts ever leaves your device.</p></details></section>
 
 <footer>Orchard is a tracking tool, not financial advice.</footer>
-</main></body>
+</main>
+<script>
+(()=>{
+  const root=document.getElementById("demo"); if(!root) return;
+  const scr=root.querySelector(".screen"), cap=root.querySelector(".cap"), bar=root.querySelector(".bar i"), playB=root.querySelector(".play");
+  const dots=[...root.querySelectorAll("[data-k]")];
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let idx=0, token=0, playing=!RM, started=false;
+  const wait=(ms,t)=>new Promise((ok,no)=>setTimeout(()=>t===token?ok():no("stop"), RM?0:ms));
+  const q=s=>scr.querySelector(s);
+  const money=n=>(n<0?"−$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US");
+  const top=`<div class="s-top"><img src="icon-180.png" alt=""><div>Orchard<small>The Rivera family (sample)</small></div></div>`;
+  function tap(el){ if(RM||!el) return; const r=el.getBoundingClientRect(), b=scr.getBoundingClientRect(), t=document.createElement("span");
+    t.className="tap"; t.style.left=(r.left-b.left+r.width/2)+"px"; t.style.top=(r.top-b.top+r.height/2)+"px"; scr.append(t);
+    el.classList.add("pressed"); setTimeout(()=>{ t.remove(); el.classList.remove("pressed"); },600); }
+  const toast=m=>{ q(".dt")?.remove(); const d=document.createElement("div"); d.className="dt"; d.textContent=m; scr.append(d); };
+  async function typeIn(el,text,t){ el.textContent=""; for(const ch of text){ el.textContent+=ch; await wait(70,t); } }
+  const ACC=[["💵","Everyday checking",12400],["🏦","401(k)",185000],["📈","Brokerage",64000],["🏡","Home",650000],["🏡","Mortgage",-420000]];
+  const S=[
+   {cap:"Open Orchard and tap Get started.", dur:3200,
+    html:`<div style="text-align:center;margin-top:34px"><img src="icon-180.png" alt="" style="width:62px;height:62px;border-radius:15px;box-shadow:0 5px 14px rgba(0,0,0,.2)">
+      <div class="s-h" style="font-size:20px;margin-top:10px">Welcome to Orchard</div><p style="color:var(--ink2);margin:6px 8px 14px">See everything you own and owe in one place — and watch it grow.</p></div>
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><span class="chip">🔒 Stays on your device</span><span class="chip">📴 Works offline</span></div>
+      <div style="margin-top:auto"><button class="s-btn primary" id="go">🌱 Get started</button></div>`,
+    async run(t){ await wait(1500,t); tap(q("#go")); await wait(500,t); }},
+   {cap:"Add each account once — bank, retirement, home and loans.", dur:5200,
+    html:`${top}<div class="s-h">📋 Accounts</div><div class="s-card" id="list"></div><div style="margin-top:auto"><button class="s-btn" id="add">➕ Add account</button></div>`,
+    async run(t){ for(const [i,n,v] of ACC){ await wait(500,t); tap(q("#add")); await wait(300,t);
+        q("#list").insertAdjacentHTML("beforeend",`<div class="s-row"><span>${i}</span><span>${n}</span><b class="${v<0?"neg":""}">${money(v)}</b></div>`); } await wait(400,t); }},
+   {cap:"Each month or quarter, check in: type today's balances. Loans fill in by themselves.", dur:6200,
+    html:`${top}<div class="s-h">✏️ Check-in · Mar 31</div><div class="s-card">
+      <div class="s-row"><span>💵</span><span>Everyday checking</span><span class="s-in" id="a"></span></div>
+      <div class="s-row"><span>🏦</span><span>401(k)</span><span class="s-in" id="b"></span></div>
+      <div class="s-row"><span>📈</span><span>Brokerage</span><span class="s-in" id="c"></span></div>
+      <div class="s-row"><span>🏡</span><span>Mortgage<br><span class="chip">⚡ auto-filled</span></span><span class="s-in auto" id="m">417,350</span></div></div>
+      <div style="margin-top:auto"><button class="s-btn primary" id="save">✓ Save check-in</button></div>`,
+    async run(t){ await wait(400,t); await typeIn(q("#a"),"13,150",t); await wait(200,t); await typeIn(q("#b"),"191,800",t); await wait(200,t); await typeIn(q("#c"),"66,900",t);
+      await wait(500,t); tap(q("#save")); await wait(250,t); toast("✅ Check-in saved"); await wait(600,t); }},
+   {cap:"See your net worth, how it changed, and what needs attention.", dur:5200,
+    html:`${top}<div class="s-card"><div style="color:var(--ink2);font-size:12px">💰 Net worth</div><div class="big" id="nw">$0</div><span class="up" id="chg" style="visibility:hidden">▲ +$38,200 vs last year</span>
+      <svg class="line" viewBox="0 0 260 70" aria-hidden="true"><path id="ln" d="M5 60 L45 54 L85 56 L125 42 L165 36 L205 24 L255 12"/></svg></div>
+      <div class="kpis"><div>What you own<b>$921,850</b></div><div>What you owe<b>$417,350</b></div></div>
+      <div class="s-card" style="font-size:12px">💡 Cash covers 3.1 months of spending — aim for 6.</div>`,
+    async run(t){ await wait(300,t); q("#ln").classList.add("draw"); const target=504500;   // 13,150 + 191,800 + 66,900 + 650,000 − 417,350
+      for(let k=1;k<=24;k++){ q("#nw").textContent=money(target*k/24); await wait(45,t); }
+      q("#chg").style.visibility="visible"; await wait(1200,t); }},
+   {cap:"Lock it with a PIN or Face ID, and save password-locked backups.", dur:5600,
+    html:`<div style="text-align:center;margin-top:20px"><img src="icon-180.png" alt="" style="width:44px;height:44px;border-radius:11px"><div class="s-h" style="font-size:15px">Enter PIN</div></div>
+      <div class="pdots" id="pd">${"<i></i>".repeat(6)}</div>
+      <div class="ppad">${[1,2,3,4,5,6,7,8,9,"",0,""].map(n=>n===""?"<b></b>":`<span data-n="${n}">${n}</span>`).join("")}</div>`,
+    async run(t){ const seq=[4,7,1,9,3,8], d=[...scr.querySelectorAll("#pd i")];
+      for(let k=0;k<6;k++){ await wait(330,t); tap(q(`[data-n="${seq[k]}"]`)); d[k].classList.add("on"); }
+      await wait(500,t); scr.querySelector(".scene").innerHTML=`${top}<div class="s-h">⚙️ Settings</div><div class="s-card">💾 <b>Backup</b><p style="color:var(--ink2);margin:4px 0 8px">Save a password-locked copy now and then.</p><button class="s-btn primary" id="bk">🔒 Export locked backup</button></div>`;
+      await wait(700,t); tap(q("#bk")); await wait(250,t); toast("🔒 Locked backup saved"); await wait(700,t); }},
+   {cap:"Optional: keep your partner's phone in step with encrypted family sync.", dur:4600,
+    html:`<div class="s-top"><img src="icon-180.png" alt=""><div>Orchard<small id="sb">The Rivera family (sample) · 🔄 syncing…</small></div></div>
+      <div class="s-h">☁️ Family sync</div><div class="s-card">Locked with your family passphrase <b>before</b> it leaves your phone.</div>
+      <div class="s-card">👪 Your partner opens the app, taps <b>Join your family</b>, pastes your link and types the passphrase.</div>`,
+    async run(t){ await wait(1100,t); q("#sb").textContent="The Rivera family (sample) · ☁️ synced"; await wait(700,t); toast("☁️ Updated from Sam's iPhone"); await wait(1200,t); }}];
+
+  async function show(i){
+    const t=++token; idx=i;
+    dots.forEach((b,k)=>b.setAttribute("aria-current", k===i?"step":"false"));
+    cap.textContent=`${i+1} of ${S.length} · ${S[i].cap}`;
+    scr.innerHTML=`<div class="scene">${S[i].html}</div>`;
+    bar.style.transition="none"; bar.style.width="0"; void bar.offsetWidth;
+    if(!RM && playing){ bar.style.transition=`width ${S[i].dur}ms linear`; bar.style.width="100%"; } else bar.style.width=RM?"100%":"0";
+    try{ await S[i].run(t); if(RM) return; await wait(1100,t); if(playing) show((i+1)%S.length); }catch(e){}
+  }
+  function setPlay(on){ playing=on; playB.textContent=on?"⏸ Pause":"▶︎ Play"; if(on) show(idx); else { token++; bar.style.transition="none"; } }
+  playB.onclick=()=>setPlay(!playing);
+  dots.forEach(b=>b.onclick=()=>{ if(!RM && !playing) setPlay(true); show(+b.dataset.k); });
+  if(RM){ playB.textContent="▶︎ Next"; playB.onclick=()=>show((idx+1)%S.length); }
+  // starts when scrolled into view; pauses itself when off screen and picks up again when back (unless you paused it)
+  let autoPaused=false;
+  const visible=on=>{ if(on){ if(!started){ started=true; show(0); } else if(autoPaused){ autoPaused=false; setPlay(true); } }
+                      else if(started && playing && !RM){ autoPaused=true; setPlay(false); } };
+  if("IntersectionObserver" in window){ new IntersectionObserver(es=>es.forEach(e=>visible(e.isIntersecting)),{threshold:.4}).observe(root); }
+  else visible(true);
+  document.addEventListener("visibilitychange",()=>visible(!document.hidden));
+})();
+</script>
+</body>
 </html>
