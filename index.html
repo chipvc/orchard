@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Orchard — Copyright (c) 2026 chipvc. All rights reserved. Personal, non-commercial use only; no copying, modification, redistribution, commercial use or licensing without written permission. See LICENSE. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1360,7 +1361,7 @@ function welcomeView(){
      <li><i>2</i><b>Check in</b><small>Every month or quarter, type today's balances. About 2 minutes.</small></li>
      <li><i>3</i><b>Watch it grow</b><small>Your net worth, change since last year, and tips on what needs attention.</small></li></ol></div>
    <p class="wl-foot">🔐 Your numbers never leave this device unless you turn on family sync — and then they're encrypted first.<br>
-     Orchard is a tracking tool, not financial advice. · <a href="${esc(guideUrl())}" target="_blank" rel="noopener">Getting-started guide</a></p>
+     Orchard is a tracking tool, not financial advice. · <a href="${esc(guideUrl())}" target="_blank" rel="noopener">Getting-started guide</a><br><span class="muted">© 2026 chipvc · All rights reserved · Personal, non-commercial use only</span></p>
   </div>`;
 }
 function bindWelcome(){
@@ -2483,7 +2484,7 @@ function settingsView(app){
    ${lockCard()}
    <div class="card"><h2>📤 Share Orchard</h2><p class="note">Send friends the app link. It never includes your data or your family-sync key — they start with an empty app on their own device.</p>
      <div class="row"><button class="btn primary" id="shareApp">📤 Share the app</button><button class="btn" id="copyApp">📋 Copy link</button><a class="btn" href="${esc(guideUrl())}" target="_blank" rel="noopener">📖 Guide</a></div>
-     <p class="small muted" style="margin:8px 0 0">Orchard is a tracking tool, not financial advice.</p></div>
+     <p class="small muted" style="margin:8px 0 0">Orchard is a tracking tool, not financial advice.<br>© 2026 chipvc · All rights reserved · Personal, non-commercial use only — sharing the link is fine; copying or reselling the app isn't.</p></div>
    <div class="card"><h2>💾 Backup & export</h2><p class="note">${CLOUD?"Your data is on this device and, encrypted, in family sync.":"Your data is saved on this device only."} ${S.lastBackup?`Last backup: <b>${esc(new Date(S.lastBackup).toLocaleDateString())}</b>.`:"<b>No backup yet.</b>"} Keep the file somewhere safe (e.g. iCloud Drive).</p>
      <div class="row"><button class="btn primary" id="expB">💾 Export backup</button><button class="btn" id="impB">📂 Open backup</button><button class="btn" id="csvB">⬇️ CSV for Excel</button></div></div>
    <div class="card"><h2>📊 Import a spreadsheet</h2><p class="note">Bring in history from Excel or Numbers: save it as <b>CSV</b> with one row per account and one column per date. Columns: <code>Type, Category, Account, Owner</code>, then dates like <code>2025-12-31</code>.</p>
